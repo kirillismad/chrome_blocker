@@ -283,9 +283,6 @@ async function openMain() {
     e.target.value = '';
     hideError('import-error');
 
-    const confirmed = await confirmPassword();
-    if (!confirmed) return;
-
     const result = await importSites(file);
     if (result.error) {
       showError('import-error', result.error);
