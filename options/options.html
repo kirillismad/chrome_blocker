@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Blocker — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="card">
+
+    <!-- First run: set password -->
+    <section id="section-setup" class="section hidden">
+      <h1>Welcome</h1>
+      <p class="subtitle">Set a password to protect your settings</p>
+      <form id="form-setup">
+        <div class="field">
+          <label for="setup-password">Password</label>
+          <input type="password" id="setup-password" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label for="setup-confirm">Confirm password</label>
+          <input type="password" id="setup-confirm" autocomplete="new-password" required>
+        </div>
+        <p id="setup-error" class="error hidden"></p>
+        <button type="submit" class="btn btn-primary">Set password</button>
+      </form>
+    </section>
+
+    <!-- Main settings -->
+    <section id="section-main" class="section hidden">
+      <h1>Blocked sites</h1>
+      <form id="form-add">
+        <div class="add-row">
+          <input type="text" id="site-input" placeholder="example.com or *.example.com" autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+        <p id="add-error" class="error hidden"></p>
+      </form>
+      <ul id="site-list" class="site-list"></ul>
+      <p id="empty-state" class="empty-state hidden">No sites blocked yet</p>
+      <div class="toolbar">
+        <button id="btn-export" class="btn btn-toolbar">Export</button>
+        <label class="btn btn-toolbar" id="btn-import-label">
+          Import
+          <input type="file" id="file-import" accept=".txt,.json" hidden>
+        </label>
+        <p id="import-error" class="error hidden"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Password confirmation modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Confirm password</h2>
+      <form id="form-modal">
+        <div class="field">
+          <label for="modal-password">Password</label>
+          <input type="password" id="modal-password" autocomplete="current-password" required>
+        </div>
+        <p id="modal-error" class="error hidden"></p>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn btn-settings">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width:auto;margin-top:0">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
