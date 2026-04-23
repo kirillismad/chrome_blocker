@@ -262,9 +262,6 @@ async function openMain() {
       return;
     }
 
-    const confirmed = await confirmPassword();
-    if (!confirmed) return;
-
     try {
       const updated = [...current, domain];
       await saveSites(updated);
